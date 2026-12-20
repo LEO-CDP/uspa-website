@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 	<meta charset="UTF-8">
-	<meta content="width=device-width, initial-scale=1.0" name="viewport">
-	<title>LEO AI &amp; Data Ecosystem | Customer 360, Chatbot &amp; Video Creator</title>
-	<meta name="description" content="LEO is an AI and data ecosystem bringing together Customer 360, LEO Chatbot, and LEO Video Creator to turn customer data and knowledge into intelligence, conversations, and engaging video content.">
-	<meta name="keywords" content="LEO, AI ecosystem, Customer 360, Customer Data Platform, LEO Chatbot, LEO BOT, Conversational AI, RAG, LEO Video Creator, AI video generation, Data Intelligence, Open Source">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>LEO AI &amp; Data Platform | Customer 360, Chatbot &amp; Video Creator</title>
+	<meta name="description" content="LEO is one AI and data platform with three modules: Customer 360 for customer intelligence, LEO Chatbot for conversations, and LEO Video Creator for narrated video. Use one module or all three.">
+	<meta name="keywords" content="LEO, AI platform, Customer 360, Customer Data Platform, LEO Chatbot, LEO BOT, Conversational AI, RAG, LEO Video Creator, AI video generation, Data Intelligence, Open Source">
 	<link rel="apple-touch-icon" sizes="180x180"
 		href="https://admin.leocdp.com/public/images/leocdp-icon/apple-touch-icon.png">
 	<link rel="icon" type="image/png" sizes="32x32"
@@ -17,10 +17,13 @@
 	<link rel="canonical" href="https://leocdp.com/">
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="https://leocdp.com/">
-	<meta property="og:title" content="LEO AI &amp; Data Ecosystem">
-	<meta property="og:description" content="Customer 360, conversational AI, and video creation in one AI-first ecosystem.">
+	<meta property="og:title" content="LEO AI &amp; Data Platform">
+	<meta property="og:site_name" content="LEO">
+	<meta property="og:description" content="Customer 360, conversational AI, and video creation in one open-source AI and data platform.">
 	<meta property="og:image" content="https://leocdp.com/resources/images/leo-cdp-v3.png">
 	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="LEO AI &amp; Data Platform">
+	<meta name="twitter:description" content="Customer 360, conversational AI, and video creation in one open-source AI and data platform.">
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 	<link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -90,15 +93,18 @@
 			text-decoration: none;
 		}
 		.leo-ecosystem .ecosystem-links a:hover { text-decoration: underline; }
-		.leo-ecosystem .ecosystem-principle {
-			margin-top: 2rem;
-			padding: 1.25rem 1.5rem;
-			border: 1px solid var(--leo-border);
-			border-radius: 1rem;
-			background: rgba(255,255,255,.72);
-			color: var(--leo-muted);
-			text-align: center;
-		}
+
+		section[id] { scroll-margin-top: 5.5rem; }
+		.section-intro { max-width: 820px; }
+		.leo-ecosystem .ecosystem-kicker { color: #0d6efd; font-size: .9rem; letter-spacing: 0; text-transform: none; }
+		.leo-ecosystem .ecosystem-card p { margin-bottom: 0; }
+		.ecosystem-list { margin: 1.25rem 0 0; padding: 0; list-style: none; color: var(--leo-ink, #172033); font-size: .95rem; }
+		.ecosystem-list li { position: relative; margin-bottom: .45rem; padding-left: 1.4rem; }
+		.ecosystem-list li::before { content: "\2713"; position: absolute; left: 0; color: #0d6efd; font-weight: 700; }
+		.platform-base { margin-top: 2rem; padding: 1.5rem; border-radius: 1.25rem; background: #172033; color: #fff; text-align: center; }
+		.platform-base p { max-width: 720px; margin: .5rem auto 0; color: #c9d3e3; }
+		.module-tag { display: table; margin-bottom: .5rem; padding: .15rem .65rem; border-radius: 2rem; background: #eef4ff; color: #0d6efd; font-size: .78rem; font-weight: 600; }
+		a:focus-visible, .btn:focus-visible, button:focus-visible { outline: 3px solid #0d6efd; outline-offset: 2px; }
 		#hero .hero-actions { flex-wrap: wrap; }
 		@media (prefers-reduced-motion: reduce) {
 			.leo-ecosystem .ecosystem-card { transition: none; }
@@ -110,40 +116,24 @@
 <body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="100">
 	<header id="header" class="fixed-top">
 		<div class="container">
-			<nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-white">
+			<nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-white" aria-label="Primary">
 				<a class="navbar-brand" href="https://leocdp.com/">
-					<img src="https://leocdp.com/resources/images/leocdp-logo.png"
-						alt="LEO AI and Data Ecosystem">
+					<img src="https://leocdp.com/resources/images/leocdp-logo.png" alt="LEO AI and Data Platform">
 				</a>
-				<button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"
-					data-bs-target="#navbarNav">
+				<button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+					aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
 					<span class="navbar-toggler-icon"></span>
 				</button>
 				<div class="collapse navbar-collapse" id="navbarNav">
 					<ul class="navbar-nav ms-auto align-items-center">
-						<li class="nav-item">
-							<a class="nav-link" href="https://leo-cdp.github.io/leo-customer360/"
-								target="_blank" rel="noopener noreferrer">Customer 360 Docs</a>
-						</li>
-						<li class="nav-item">
-							<a class="nav-link" href="#ecosystem">Products</a>
-						</li>
-						<li class="nav-item">
-							<a class="nav-link" href="#leo-philosophy">Why LEO</a>
-						</li>
-						<li class="nav-item">
-							<a class="nav-link" href="#leo-capabilities">Capabilities</a>
-						</li>
-						<li class="nav-item">
-							<a class="nav-link" href="#decision-loop">Decision Loop</a>
-						</li>
-						<li class="nav-item">
-							<a class="nav-link" href="#contact" data-leo-newsletter="top_nav">Subscribe</a>
-						</li>
+						<li class="nav-item"><a class="nav-link" href="#modules">Platform</a></li>
+						<li class="nav-item"><a class="nav-link" href="#how-it-works">How it works</a></li>
+						<li class="nav-item"><a class="nav-link" href="#recognition">Recognition</a></li>
+						<li class="nav-item"><a class="nav-link" href="#get-started">Get started</a></li>
+						<li class="nav-item"><a class="nav-link" href="#contact" data-leo-newsletter="top_nav">Subscribe</a></li>
 						<li class="nav-item ms-lg-3">
-							<a class="btn btn-primary px-4 rounded-pill"
-								href="https://github.com/LEO-CDP/leo-customer360" target="_blank" rel="noopener noreferrer">
-								<i class="ri-github-line me-1"></i> Open Source
+							<a class="btn btn-primary px-4 rounded-pill" href="https://github.com/LEO-CDP" target="_blank" rel="noopener noreferrer">
+								<i class="ri-github-line me-1" aria-hidden="true"></i> Open source
 							</a>
 						</li>
 					</ul>
@@ -151,46 +141,47 @@
 			</nav>
 		</div>
 	</header>
-	<!-- Hero Section -->
+
+	<!-- Hero -->
 	<section id="hero">
 		<div class="container">
 			<div class="row align-items-center">
 				<div class="col-lg-6 order-2 order-lg-1" data-aos="fade-up">
-						<span class="hero-badge">LEO AI &amp; Data Ecosystem</span>
-						<h1>An AI &amp; Data Ecosystem for Customer Intelligence, Conversations, and Content</h1>
-						<p class="lead text-muted mb-4">
-							<strong>LEO</strong> brings together three focused products: <strong>Customer 360</strong> to unify
-							customer data, <strong>LEO Chatbot</strong> to power contextual conversations, and
-							<strong>LEO Video Creator</strong> to produce narrated, evidence-grounded videos.
-						</p>
-						<div class="d-flex gap-3 justify-content-lg-start justify-content-center hero-actions">
-							<a href="#ecosystem" class="btn btn-primary btn-lg rounded-pill">
-								<i class="ri-apps-2-line me-2"></i>Explore Products
-							</a>
-							<a href="https://github.com/LEO-CDP/leo-customer360" target="_blank" rel="noopener noreferrer"
-								class="btn btn-outline-secondary btn-lg rounded-pill">
-								<i class="ri-github-line me-2"></i>Open Source
-							</a>
-						</div>
+					<span class="hero-badge">LEO AI &amp; Data Platform</span>
+					<h1>One platform to understand customers, talk with them, and tell your story</h1>
+					<p class="lead text-muted mb-4">
+						<strong>LEO</strong> connects <strong>Customer 360</strong>, <strong>LEO Chatbot</strong>, and
+						<strong>LEO Video Creator</strong> around one shared understanding of the customer.
+						Start with one module and add the others when you need them.
+					</p>
+					<div class="d-flex gap-3 justify-content-lg-start justify-content-center hero-actions">
+						<a href="#modules" class="btn btn-primary btn-lg rounded-pill">
+							<i class="ri-apps-2-line me-2" aria-hidden="true"></i>Explore the platform
+						</a>
+						<a href="https://github.com/LEO-CDP" target="_blank" rel="noopener noreferrer"
+							class="btn btn-outline-secondary btn-lg rounded-pill">
+							<i class="ri-github-line me-2" aria-hidden="true"></i>Open source
+						</a>
 					</div>
-					
+				</div>
 				<div class="col-lg-6 order-1 order-lg-2 text-center hero-img" data-aos="fade-left">
-					<img src="https://leocdp.com/resources/images/leo-cdp-v3.png"
-						class="img-fluid" alt="LEO Customer 360 data and intelligence architecture">
+					<img src="https://leocdp.com/resources/images/leo-cdp-v3.png" class="img-fluid"
+						alt="LEO platform architecture: customer data, intelligence, and activation">
 				</div>
 			</div>
 		</div>
 	</section>
-	<main id="main">
 
-		<section id="ecosystem" class="leo-ecosystem py-5">
+	<main id="main">
+		<!-- Platform: three modules -->
+		<section id="modules" class="leo-ecosystem py-5">
 			<div class="container">
 				<div class="text-center mb-5" data-aos="fade-up">
-					<span class="section-subtitle">The LEO Ecosystem</span>
-					<h2 class="display-5 fw-bold mb-3">Three Products. One Connected Vision.</h2>
-					<p class="lead text-muted mx-auto" style="max-width: 820px;">
-						A focused portfolio for building customer intelligence, engaging people through AI,
-						and turning knowledge into video content.
+					<span class="section-subtitle">The LEO Platform</span>
+					<h2 class="display-5 fw-bold mb-3">Three modules, one customer view</h2>
+					<p class="lead text-muted mx-auto section-intro">
+						Understand customers with Customer 360, engage them with LEO Chatbot, and communicate with
+						LEO Video Creator. Each module works on its own and is stronger together.
 					</p>
 				</div>
 
@@ -198,20 +189,17 @@
 					<div class="col-lg-4" data-aos="fade-up">
 						<article class="ecosystem-card">
 							<div class="ecosystem-icon"><i class="ri-database-2-line" aria-hidden="true"></i></div>
-							<div class="ecosystem-kicker">Customer data foundation</div>
-							<h3>Customer 360</h3>
-							<p>
-								Unify customer identities, profiles, behavioral events, transactions, and business context
-								into a trusted customer view. Build the foundation for analytics, segmentation, predictive
-								insights, personalization, and activation.
-							</p>
+							<div class="ecosystem-kicker">Understand</div>
+							<h3>LEO Customer 360</h3>
+							<p>The data foundation. Unifies customer identities, profiles, events, and transactions into one trusted customer view.</p>
+							<ul class="ecosystem-list">
+								<li>Identity resolution and customer profiles</li>
+								<li>Segments, scores, and predictions</li>
+								<li>Dynamic Persona for AI agents</li>
+							</ul>
 							<div class="ecosystem-links">
-								<a href="https://github.com/LEO-CDP/leo-customer360" target="_blank" rel="noopener noreferrer">
-									<i class="ri-github-line me-1" aria-hidden="true"></i>Source code
-								</a>
-								<a href="https://leo-cdp.github.io/leo-customer360/" target="_blank" rel="noopener noreferrer">
-									<i class="ri-book-open-line me-1" aria-hidden="true"></i>Documentation
-								</a>
+								<a href="https://leo-cdp.github.io/leo-customer360/" target="_blank" rel="noopener noreferrer"><i class="ri-book-open-line me-1" aria-hidden="true"></i>Documentation</a>
+								<a href="https://github.com/LEO-CDP/leo-customer360" target="_blank" rel="noopener noreferrer"><i class="ri-github-line me-1" aria-hidden="true"></i>Source code</a>
 							</div>
 						</article>
 					</div>
@@ -219,20 +207,17 @@
 					<div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
 						<article class="ecosystem-card">
 							<div class="ecosystem-icon"><i class="ri-chat-ai-line" aria-hidden="true"></i></div>
-							<div class="ecosystem-kicker">Conversational AI</div>
+							<div class="ecosystem-kicker">Engage</div>
 							<h3>LEO Chatbot</h3>
-							<p>
-								A context-aware AI assistant for websites and messaging channels. LEO BOT combines
-								knowledge retrieval with generative AI and can connect with LEO CDP to support more
-								relevant conversations across customer touchpoints.
-							</p>
+							<p>The conversation layer. A context-aware AI assistant for websites and messaging channels.</p>
+							<ul class="ecosystem-list">
+								<li>Knowledge retrieval with generative AI</li>
+								<li>Works across customer touchpoints</li>
+								<li>Connects with LEO CDP for customer context</li>
+							</ul>
 							<div class="ecosystem-links">
-								<a href="https://leobot.leocdp.com/" target="_blank" rel="noopener noreferrer">
-									<i class="ri-external-link-line me-1" aria-hidden="true"></i>Live demo
-								</a>
-								<a href="https://github.com/LEO-CDP/leo-bot" target="_blank" rel="noopener noreferrer">
-									<i class="ri-github-line me-1" aria-hidden="true"></i>Source code
-								</a>
+								<a href="https://leobot.leocdp.com/" target="_blank" rel="noopener noreferrer"><i class="ri-external-link-line me-1" aria-hidden="true"></i>Live demo</a>
+								<a href="https://github.com/LEO-CDP/leo-bot" target="_blank" rel="noopener noreferrer"><i class="ri-github-line me-1" aria-hidden="true"></i>Source code</a>
 							</div>
 						</article>
 					</div>
@@ -240,306 +225,132 @@
 					<div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
 						<article class="ecosystem-card">
 							<div class="ecosystem-icon"><i class="ri-film-line" aria-hidden="true"></i></div>
-							<div class="ecosystem-kicker">AI video production</div>
+							<div class="ecosystem-kicker">Communicate</div>
 							<h3>LEO Video Creator</h3>
-							<p>
-								An audio-first Python library that turns a topic, source notes, and optional images into
-								narrated, captioned MP4 videos. It supports evidence-grounded scripts, multilingual narration,
-								and a repeatable FFmpeg-based production workflow.
-							</p>
+							<p>The content layer. A Python library that turns a topic, notes, and images into narrated, captioned MP4 videos.</p>
+							<ul class="ecosystem-list">
+								<li>Evidence-grounded scripts</li>
+								<li>Multilingual narration</li>
+								<li>Repeatable FFmpeg-based workflow</li>
+							</ul>
 							<div class="ecosystem-links">
-								<a href="https://github.com/trieu/leo-video-creator" target="_blank" rel="noopener noreferrer">
-									<i class="ri-github-line me-1" aria-hidden="true"></i>Source code
-								</a>
-								<a href="https://pypi.org/project/leo-video-creator/" target="_blank" rel="noopener noreferrer">
-									<i class="ri-box-3-line me-1" aria-hidden="true"></i>PyPI package
-								</a>
-								<a href="https://colab.research.google.com/drive/1YrKnP6j0oL-VOQ7Lm4jc0Lq5yr6JQ4q3?usp=sharing" target="_blank" rel="noopener noreferrer">
-									<i class="ri-flask-line me-1" aria-hidden="true"></i>Try in Colab
-								</a>
+								<a href="https://colab.research.google.com/drive/1YrKnP6j0oL-VOQ7Lm4jc0Lq5yr6JQ4q3?usp=sharing" target="_blank" rel="noopener noreferrer"><i class="ri-flask-line me-1" aria-hidden="true"></i>Try in Colab</a>
+								<a href="https://github.com/LEO-CDP/leo-video-creator" target="_blank" rel="noopener noreferrer"><i class="ri-github-line me-1" aria-hidden="true"></i>Source code</a>
+								<a href="https://pypi.org/project/leo-video-creator/" target="_blank" rel="noopener noreferrer"><i class="ri-box-3-line me-1" aria-hidden="true"></i>PyPI package</a>
 							</div>
 						</article>
 					</div>
 				</div>
 
-				<div class="ecosystem-principle" data-aos="fade-up">
-					<strong class="text-dark">Understand customers.</strong>
-					<span class="mx-2">→</span>
-					<strong class="text-dark">Engage through conversation.</strong>
-					<span class="mx-2">→</span>
-					<strong class="text-dark">Communicate through video.</strong>
-					<div class="small mt-2">Each product can be explored independently, while sharing the LEO approach to practical, data-informed AI.</div>
+				<div class="platform-base" data-aos="fade-up">
+					<strong>Understand customers → Engage through conversation → Communicate through video</strong>
+					<p>One decision loop runs through every module, turning customer experience into context, decisions, and actions. Adopt one module or all three.</p>
 				</div>
 			</div>
 		</section>
 
-		<section id="leo-philosophy" class="bg-light py-5">
+		<!-- How it works: the single 7-stage loop -->
+		<section id="how-it-works" class="bg-light py-5">
 			<div class="container">
-				<div class="section-title text-center" data-aos="fade-up">
-					<span class="section-subtitle">The LEO Intelligence Loop</span>
-					<h2>From Experience to New Experience</h2>
-					<p class="lead text-muted mx-auto" style="max-width: 820px;">
-						LEO turns customer experience into a continuous learning system. Customer 360 data becomes
-						context, context becomes decisions, and every outcome improves the next experience.
+				<div class="text-center mb-4" data-aos="fade-up">
+					<span class="section-subtitle">How the platform works</span>
+					<h2 class="display-5 fw-bold mb-3">From experience to new experience</h2>
+					<p class="lead text-muted mx-auto section-intro">
+						LEO is a continuous learning loop. Customer data becomes context, context becomes decisions,
+						and every outcome improves the next experience.
 					</p>
 				</div>
-				<div id="features" class="mt-4">
+				<div id="features">
 					<div class="feature-head d-none d-lg-grid" aria-hidden="true">
-						<span>Concept</span>
-						<span>What LEO understands</span>
-						<span>State example</span>
+						<span>Stage</span>
+						<span>What happens</span>
+						<span>Example data</span>
 					</div>
 					<article class="feature-step" data-aos="fade-up">
-						<div class="feature-concept"><span class="step-number">01</span><i class="ri-user-star-line"></i><h3>Experience</h3></div>
-						<p>Collect the evidence of what happened across Customer 360, events, transactions, conversations, CRM, and social touchpoints.</p>
+						<div class="feature-concept"><span class="step-number">01</span><i class="ri-user-star-line" aria-hidden="true"></i><h3>Experience</h3></div>
+						<p><span class="module-tag">Customer 360</span><strong>What happened?</strong> Collect evidence from events, transactions, conversations, CRM, and social touchpoints.</p>
 						<pre><code>{ "event": "cart_abandoned", "channel": "web", "value": 89 }</code></pre>
 					</article>
 					<article class="feature-step" data-aos="fade-up">
-						<div class="feature-concept"><span class="step-number">02</span><i class="ri-lightbulb-flash-line"></i><h3>Learned Model</h3></div>
-						<p>Convert accumulated evidence into useful predictions: value, churn risk, lead score, segments, behavioral patterns, and trends.</p>
+						<div class="feature-concept"><span class="step-number">02</span><i class="ri-lightbulb-flash-line" aria-hidden="true"></i><h3>Learned model</h3></div>
+						<p><span class="module-tag">Customer 360</span><strong>What have we learned?</strong> Turn evidence into value, churn risk, lead scores, segments, and trends.</p>
 						<pre><code>{ "churnRisk": 0.72, "segment": "high_intent", "ltv": 1240 }</code></pre>
 					</article>
 					<article class="feature-step" data-aos="fade-up">
-						<div class="feature-concept"><span class="step-number">03</span><i class="ri-user-settings-line"></i><h3>Kernel / Lens</h3></div>
-						<p>Use the Dynamic Persona as the customer lens that connects interests, intent, values, needs, state, and confidence.</p>
+						<div class="feature-concept"><span class="step-number">03</span><i class="ri-user-settings-line" aria-hidden="true"></i><h3>Dynamic Persona</h3></div>
+						<p><span class="module-tag">Customer 360</span><strong>Who is this customer?</strong> A living customer lens built from interests, intent, values, needs, state, and confidence.</p>
 						<pre><code>{ "intent": "compare_plans", "need": "clarity", "confidence": 0.88 }</code></pre>
 					</article>
 					<article class="feature-step" data-aos="fade-up">
-						<div class="feature-concept"><span class="step-number">04</span><i class="ri-radar-line"></i><h3>Perception</h3></div>
-						<p>Read the customer’s present situation from real-time signals, active channel, environment, lifecycle stage, and immediate needs.</p>
+						<div class="feature-concept"><span class="step-number">04</span><i class="ri-radar-line" aria-hidden="true"></i><h3>Perception</h3></div>
+						<p><span class="module-tag">Customer 360</span><strong>What is happening now?</strong> Read real-time signals, active channel, lifecycle stage, and immediate needs.</p>
 						<pre><code>{ "channel": "email", "stage": "trial", "signal": "pricing_page" }</code></pre>
 					</article>
 					<article class="feature-step" data-aos="fade-up">
-						<div class="feature-concept"><span class="step-number">05</span><i class="ri-brain-line"></i><h3>Interpretation</h3></div>
-						<p>Apply decision intelligence to explain what the context means, weigh business goals, and keep the decision within guardrails.</p>
+						<div class="feature-concept"><span class="step-number">05</span><i class="ri-brain-line" aria-hidden="true"></i><h3>Interpretation</h3></div>
+						<p><span class="module-tag">Decision intelligence</span><strong>What does it mean?</strong> Explain the context, weigh business goals, and keep decisions within policy guardrails.</p>
 						<pre><code>{ "insight": "needs_plan_guidance", "goal": "conversion", "policy": "approved" }</code></pre>
 					</article>
 					<article class="feature-step" data-aos="fade-up">
-						<div class="feature-concept"><span class="step-number">06</span><i class="ri-rocket-line"></i><h3>Action</h3></div>
-						<p>Deliver the next best action through personalization, campaigns, recommendations, AI agents, or workflow automation.</p>
+						<div class="feature-concept"><span class="step-number">06</span><i class="ri-rocket-line" aria-hidden="true"></i><h3>Action</h3></div>
+						<p><span class="module-tag">LEO Chatbot · LEO Video Creator</span><strong>What should we do?</strong> Deliver the next best action through conversations, video content, personalization, campaigns, or workflow automation.</p>
 						<pre><code>{ "nextBestAction": "send_plan_comparison", "owner": "campaign_ai" }</code></pre>
 					</article>
 					<article class="feature-step" data-aos="fade-up">
-						<div class="feature-concept"><span class="step-number">07</span><i class="ri-loop-right-line"></i><h3>New Experience</h3></div>
-						<p>Capture the response, conversion, feedback, satisfaction, retention, and new behavior created by the action.</p>
+						<div class="feature-concept"><span class="step-number">07</span><i class="ri-loop-right-line" aria-hidden="true"></i><h3>New experience</h3></div>
+						<p><span class="module-tag">Customer 360</span><strong>What happened next?</strong> Capture responses, conversions, and feedback. They become evidence for the next cycle.</p>
 						<pre><code>{ "response": "clicked", "converted": true, "feedback": "helpful" }</code></pre>
 					</article>
 					<aside class="persona-connector" data-aos="fade-up">
-						<div><i class="ri-user-heart-line"></i><h3>Dynamic Persona 360</h3></div>
-						<p>The most important connecting layer: it carries a continuously updated customer understanding through all seven steps, so every interpretation and action remains personal, contextual, and explainable.</p>
+						<div><i class="ri-user-heart-line" aria-hidden="true"></i><h3>Dynamic Persona 360</h3></div>
+						<p>The layer that connects the platform. It carries a continuously updated customer understanding through all seven stages, so every interpretation and action stays personal, contextual, and explainable.</p>
 						<pre><code>{ "personaId": "p_1024", "state": "evaluating", "intent": "upgrade", "nextBestAction": "advisor_chat" }</code></pre>
 					</aside>
 				</div>
 			</div>
 		</section>
-		<section id="leo-capabilities" class="py-5 bg-light position-relative">
+
+		<section id="recognition" class="py-5">
 			<div class="container">
 				<div class="text-center mb-5" data-aos="fade-up">
-					<span class="badge bg-primary-subtle text-primary text-uppercase px-3 py-2 mb-3">
-						Platform Capabilities
-					</span>
-					<h2 class="display-5 fw-bold mb-3">Context for Smarter Decisions</h2>
-					<p class="lead text-muted mx-auto" style="max-width: 820px;">
-						The connected foundation for understanding what is happening, why it matters, and what to do next.
+					<span class="section-subtitle">Recognition</span>
+					<h2 class="display-5 fw-bold mb-3">Sao Khue Award 2023</h2>
+					<p class="lead text-muted mx-auto section-intro">
+						Category 5: Innovative Software Products &amp; Solutions.
+						<a href="https://giaithuongsaokhue.vn/danh-sach-2023/" target="_blank" rel="noopener noreferrer">See the official list</a>.
 					</p>
 				</div>
-				<div class="row g-4">
-					<div class="col-md-6 col-lg-3" data-aos="fade-up">
-						<div class="card h-100 border-0 shadow-sm rounded-4 feature-card">
-							<div class="card-body text-center p-4">
-								<div class="feature-icon mb-4"><i class="ri-database-2-line fs-1 text-primary"></i>
-								</div>
-								<h5 class="fw-bold mb-3">Customer 360</h5>
-								<p class="text-muted mb-0">Unify identity, profiles, CRM entities, behavioral events,
-									and business context into a trusted customer record.</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
-						<div class="card h-100 border-0 shadow-sm rounded-4 feature-card">
-							<div class="card-body text-center p-4">
-								<div class="feature-icon mb-4"><i class="ri-node-tree fs-1 text-primary"></i></div>
-								<h5 class="fw-bold mb-3">Learned Models</h5>
-								<p class="text-muted mb-0">Turn customer signals into analytics, scores, predictions, segments, and trends the business can use.</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-						<div class="card h-100 border-0 shadow-sm rounded-4 feature-card">
-							<div class="card-body text-center p-4">
-								<div class="feature-icon mb-4"><i class="ri-user-heart-line fs-1 text-primary"></i>
-								</div>
-								<h5 class="fw-bold mb-3">Dynamic Persona</h5>
-								<p class="text-muted mb-0">Give AI agents a living customer lens built from interests, intent, values, needs, state, and confidence.</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-						<div class="card h-100 border-0 shadow-sm rounded-4 feature-card">
-							<div class="card-body text-center p-4">
-								<div class="feature-icon mb-4"><i class="ri-chat-ai-line fs-1 text-primary"></i></div>
-								<h5 class="fw-bold mb-3">Perception & Context</h5>
-								<p class="text-muted mb-0">Combine current context, real-time signals, channel, situation, environment, and immediate needs.</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
-						<div class="card h-100 border-0 shadow-sm rounded-4 feature-card">
-							<div class="card-body text-center p-4">
-								<div class="feature-icon mb-4"><i class="ri-brain-line fs-1 text-primary"></i></div>
-								<h5 class="fw-bold mb-3">Decision Intelligence</h5>
-								<p class="text-muted mb-0">Interpret context with AI reasoning, contextual analysis, explainability, business goals, and policy.</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="500">
-						<div class="card h-100 border-0 shadow-sm rounded-4 feature-card">
-							<div class="card-body text-center p-4">
-								<div class="feature-icon mb-4"><i class="ri-route-line fs-1 text-primary"></i></div>
-								<h5 class="fw-bold mb-3">Next Best Action</h5>
-								<p class="text-muted mb-0">Move from insight to the next best action for the customer and the business.</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="600">
-						<div class="card h-100 border-0 shadow-sm rounded-4 feature-card">
-							<div class="card-body text-center p-4">
-								<div class="feature-icon mb-4"><i class="ri-rocket-line fs-1 text-primary"></i></div>
-								<h5 class="fw-bold mb-3">Action & Activation</h5>
-								<p class="text-muted mb-0">Deliver personalization, campaigns, recommendations, AI agents, and workflow automation across channels.</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="700">
-						<div class="card h-100 border-0 shadow-sm rounded-4 feature-card">
-							<div class="card-body text-center p-4">
-								<div class="feature-icon mb-4"><i class="ri-loop-right-line fs-1 text-primary"></i>
-								</div>
-								<h5 class="fw-bold mb-3">Continuous Learning Loop</h5>
-								<p class="text-muted mb-0">Feed response, conversion, feedback, satisfaction, retention, and new behavior back into the model.</p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-		<section id="award" class="py-5 bg-light">
-			<div class="container">
-				<!-- Section Title -->
-				<div class="text-center mb-5" data-aos="fade-up">
-					<span class="text-uppercase fw-bold text-primary small d-block mb-2">
-						Award Recognition
-					</span>
-					<h2 class="display-5 fw-bold">
-						Sao Khue Award 2023
-					</h2>
-					<h3 class="h4 text-secondary fw-semibold">
-						Category 5: Innovative Software Products & Solutions
-						<a href="https://giaithuongsaokhue.vn/danh-sach-2023/" target="_blank" rel="noopener noreferrer"
-							class="text-decoration-none">
-							<i class="ri-external-link-line"></i>
-						</a>
-					</h3>
-					<p class="lead text-muted mt-3 mx-auto" style="max-width: 760px;">
-						Recognized for delivering innovative software solutions that drive digital transformation,
-						data intelligence, and customer-centric experiences.
-					</p>
-				</div>
-				<!-- Award Image -->
 				<div class="row justify-content-center">
 					<div class="col-lg-10 col-xl-8" data-aos="fade-up">
 						<div class="shadow rounded-4 overflow-hidden bg-white p-2">
-							<img src="https://leocdp.com/resources/images/sao-khue-2023.jpg" class="img-fluid d-block mx-auto"
+							<img src="https://leocdp.com/resources/images/sao-khue-2023.jpg" class="img-fluid d-block mx-auto" loading="lazy"
 								alt="Sao Khue Award 2023 - Innovative Software Products & Solutions">
 						</div>
 					</div>
 				</div>
 			</div>
 		</section>
-		<section id="ebook_cdp" class="bg-light" style="display: none;">
-			<div class="container">
-				<div class="section-title" data-aos="fade-up">
-					<span class="section-subtitle">Handbook</span>
-					<h2>The Ultimate CDP Handbook</h2>
-				</div>
-				<div class="row justify-content-center">
-					<div class="col-12" data-aos="fade-up">
-						<div class="bg-white p-2 rounded shadow-sm border">
-							<div id="cdp_ebook_viewer" style="width: 100%; height: 750px;"></div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-		<section id="decision-loop" class="py-5">
-			<div class="container">
-				<div class="row align-items-center g-5">
-			
-					<div class="col-lg-5" data-aos="fade-right">
-						<span class="section-subtitle">The LEO Decision Loop</span>
-						<h2 class="display-6 fw-bold mt-2">Make Every Customer Signal Useful</h2>
-						<p class="text-muted">
-							LEO connects experience data to context, interpretation, action, and measurable response so every
-							cycle creates a better understanding of the customer.
-						</p>
-						<p class="fw-semibold mb-0">
-							Experience → Learned Model → Dynamic Persona → Perception → Interpretation → Action → New Experience
-						</p>
-					</div>
-					<div class="col-lg-7" data-aos="fade-left">
-						<ol id="decision-loop-steps" aria-label="LEO decision loop stages">
-							<li class="decision-step">
-								<span class="decision-step-number">01</span><strong>Experience</strong><small>What happened?</small>
-							</li>
-							<li class="decision-step">
-								<span class="decision-step-number">02</span><strong>Learned Model</strong><small>What have we learned?</small>
-							</li>
-							<li class="decision-step">
-								<span class="decision-step-number">03</span><strong>Kernel / Lens</strong><small>How do we see?</small>
-							</li>
-							<li class="decision-step">
-								<span class="decision-step-number">04</span><strong>Perception</strong><small>What is happening now?</small>
-							</li>
-							<li class="decision-step">
-								<span class="decision-step-number">05</span><strong>Interpretation</strong><small>What does it mean?</small>
-							</li>
-							<li class="decision-step">
-								<span class="decision-step-number">06</span><strong>Action</strong><small>What should we do?</small>
-							</li>
-							<li class="decision-step decision-step--outcome">
-								<span class="decision-step-number">07</span><strong>New Experience</strong><small>What happened next?</small>
-							</li>
-						</ol>
-						<p class="decision-loop-return mb-0"><i class="ri-loop-right-line"></i> New experience becomes evidence for the next model, persona, and decision.</p>
-					</div>
-				</div>
-			</div>
-		</section>
 
-		<section id="demo" class="py-5 bg-dark text-white position-relative overflow-hidden">
+		<section id="get-started" class="py-5 bg-dark text-white position-relative overflow-hidden">
 			<div class="container">
 				<div class="row align-items-center g-4">
 					<div class="col-lg-7" data-aos="fade-right">
-						<span class="section-subtitle text-info">Open Source Ecosystem</span>
-						<h2 class="display-6 fw-bold mt-2 mb-3">Start with the product you need.</h2>
+						<span class="section-subtitle text-info">Get started</span>
+						<h2 class="display-6 fw-bold mt-2 mb-3">Start with one module. Grow into the platform.</h2>
 						<p class="lead text-light opacity-75 mb-0">
-							Explore the Customer 360 foundation, try LEO Chatbot in a live demo,
-							or build narrated video workflows with LEO Video Creator.
+							All three modules are open source. Pick the one that solves your problem today.
 						</p>
 					</div>
 					<div class="col-lg-5" data-aos="fade-left">
 						<div class="d-grid gap-3">
-							<a href="https://github.com/LEO-CDP/leo-customer360" target="_blank" rel="noopener noreferrer"
-								class="btn btn-primary btn-lg rounded-pill py-3">
-								<i class="ri-database-2-line me-2" aria-hidden="true"></i>Customer 360 Repository
+							<a href="https://github.com/LEO-CDP/leo-customer360" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill py-3">
+								<i class="ri-database-2-line me-2" aria-hidden="true"></i>Explore Customer 360
 							</a>
-							<a href="https://leobot.leocdp.com/" target="_blank" rel="noopener noreferrer"
-								class="btn btn-outline-light btn-lg rounded-pill py-3">
+							<a href="https://leobot.leocdp.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-lg rounded-pill py-3">
 								<i class="ri-chat-ai-line me-2" aria-hidden="true"></i>Try LEO Chatbot
 							</a>
-							<a href="https://github.com/trieu/leo-video-creator" target="_blank" rel="noopener noreferrer"
-								class="btn btn-outline-light btn-lg rounded-pill py-3">
-								<i class="ri-film-line me-2" aria-hidden="true"></i>LEO Video Creator
+							<a href="https://github.com/LEO-CDP/leo-video-creator" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-lg rounded-pill py-3">
+								<i class="ri-film-line me-2" aria-hidden="true"></i>Build with LEO Video Creator
 							</a>
 						</div>
 					</div>
@@ -547,47 +358,50 @@
 			</div>
 		</section>
 	</main>
+
 	<footer id="footer" class="bg-white pt-5 pb-4 border-top">
 		<div class="container" id="contact">
 			<div class="row g-4">
 				<div class="col-lg-4 col-md-6">
-					<div class="mb-4">
-						<a href="https://leocdp.com/" class="d-block mb-3">
-							<img src="https://cdn.jsdelivr.net/gh/USPA-Technology/leo-cdp-static-files@latest/images/leo-cdp-logo.png"
-								alt="LEO CDP" height="35">
-						</a>
-						<p class="text-muted small">An AI and data ecosystem spanning customer intelligence, conversational AI, and video creation.</p>
-						<div class="d-flex gap-3">
-							<a href="https://facebook.com/leocdp.net" class="text-primary fs-4"><i
-									class="ri-facebook-fill"></i></a>
-							<a href="https://github.com/LEO-CDP" class="text-dark fs-4" target="_blank"
-								rel="noopener"><i class="ri-github-line"></i></a>
-						</div>
+					<a href="https://leocdp.com/" class="d-block mb-3">
+						<img src="https://leocdp.com/resources/images/leocdp-logo.png" alt="LEO AI and Data Platform" height="35">
+					</a>
+					<p class="text-muted small">One AI and data platform for customer intelligence, conversational AI, and video creation.</p>
+					<div class="d-flex gap-3">
+						<a href="https://facebook.com/leocdp.net" class="text-primary fs-4" target="_blank" rel="noopener noreferrer" aria-label="LEO on Facebook"><i class="ri-facebook-fill" aria-hidden="true"></i></a>
+						<a href="https://github.com/LEO-CDP" class="text-dark fs-4" target="_blank" rel="noopener noreferrer" aria-label="LEO on GitHub"><i class="ri-github-line" aria-hidden="true"></i></a>
 					</div>
 				</div>
-				<div class="col-lg-4 col-md-6">
-					<h5 class="fw-bold mb-3">Contact Us</h5>
+				<div class="col-lg-2 col-md-6">
+					<h2 class="h5 fw-bold mb-3">Modules</h2>
+					<ul class="list-unstyled small mb-0">
+						<li class="mb-2"><a class="text-muted text-decoration-none" href="https://leo-cdp.github.io/leo-customer360/" target="_blank" rel="noopener noreferrer">Customer 360</a></li>
+						<li class="mb-2"><a class="text-muted text-decoration-none" href="https://leobot.leocdp.com/" target="_blank" rel="noopener noreferrer">LEO Chatbot</a></li>
+						<li><a class="text-muted text-decoration-none" href="https://github.com/LEO-CDP/leo-video-creator" target="_blank" rel="noopener noreferrer">LEO Video Creator</a></li>
+					</ul>
+				</div>
+				<div class="col-lg-3 col-md-6">
+					<h2 class="h5 fw-bold mb-3">Contact us</h2>
 					<div class="d-flex mb-3 align-items-center">
-						<i class="ri-mail-send-line text-primary fs-5 me-3"></i>
+						<i class="ri-mail-send-line text-primary fs-5 me-3" aria-hidden="true"></i>
 						<a class="text-muted text-decoration-none" href="mailto:trieu@leocdp.com">trieu@leocdp.com</a>
 					</div>
 					<div class="d-flex align-items-center">
-						<i class="ri-phone-line text-primary fs-5 me-3"></i>
-						<a class="text-muted text-decoration-none" href="tel:+84903122290">84903122290</a>
+						<i class="ri-phone-line text-primary fs-5 me-3" aria-hidden="true"></i>
+						<a class="text-muted text-decoration-none" href="tel:+84903122290">+84 903 122 290</a>
 					</div>
 				</div>
-				<div class="col-lg-4 col-md-12">
-					<h5 class="fw-bold mb-3">Stay Updated</h5>
-					<p class="text-muted small">Subscribe to our newsletter for the latest updates.</p>
-					<button class="btn btn-outline-primary btn-sm rounded-pill px-4"
-						data-leo-newsletter="footer">Subscribe</button>
+				<div class="col-lg-3 col-md-6">
+					<h2 class="h5 fw-bold mb-3">Stay updated</h2>
+					<p class="text-muted small">Get news about the LEO platform.</p>
+					<button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-4" data-leo-newsletter="footer">Subscribe</button>
 				</div>
 			</div>
 		</div>
 		<div class="container border-top pt-4 mt-4">
 			<div class="text-center text-muted small">
 				© Copyright <strong>LEO</strong>. All rights reserved.<br>
-				Developed by <strong>Triều and the LEO Engineering Team </strong>.
+				Developed by <strong>Triều and the LEO Engineering Team</strong>.
 			</div>
 		</div>
 	</footer>
@@ -596,31 +410,13 @@
 	</a>
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-	<script src="https://unpkg.com/pdfobject@2.2.12/pdfobject.min.js"></script>
-	<script src="https://unpkg.com/ionicons@5.0.0/dist/ionicons.js"></script>
 	<!-- Core JS -->
 	<script>
 		// Init Animation
 		window.addEventListener('load', () => {
-			AOS.init({ duration: 800, easing: 'ease-in-out', once: true });
+			AOS.init({ duration: 800, easing: 'ease-in-out', once: true,
+				disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches });
 		});
-		function isDesktopDevice() {
-			const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
-			const minWidth = window.innerWidth >= 1024;
-			return hasFinePointer && minWidth;
-		}
-		// Ebook Viewer
-		function loadEbookViewer() {
-			var options = {
-				pdfOpenParams: { pagemode: "thumbs", navpanes: 0, toolbar: 1, statusbar: 1, view: "FitH" }
-			};
-			var ebookUrl = 'https://cdn.jsdelivr.net/gh/USPA-Technology/uspa-website@latest/ebooks/leocdp-ebook.pdf';
-			PDFObject.embed(ebookUrl, "#cdp_ebook_viewer", options);
-		}
-		if (isDesktopDevice()) {
-			//$('#ebook_cdp').show()
-			//loadEbookViewer();
-		}
 	</script>
 	<!-- Google Tags -->
 	<script>
@@ -682,7 +478,6 @@
 		// Listen for Success
 		document.addEventListener('leo.newsletter.success', function (e) {
 			// e.detail contains { name, email, phone }
-			console.log("Captured:", e.detail);
 			if (window.LeoObserver) {
 				LeoObserver.recordEventSubmitContact({
 					source: "newsletter_modal",
