@@ -32,14 +32,79 @@
 	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 	<style>
-		.leo-ecosystem {
+		:root {
 			--leo-ink: #172033;
 			--leo-muted: #667085;
+			--leo-primary: #0d6efd;
+			--leo-soft: #eef4ff;
+		}
+		body { font-family: "Inter", "Segoe UI", sans-serif; color: var(--leo-ink); }
+		.skip-link {
+			position: fixed;
+			top: .75rem;
+			left: .75rem;
+			z-index: 1100;
+			padding: .65rem 1rem;
+			border-radius: .5rem;
+			background: #172033;
+			color: #fff;
+			font-weight: 600;
+			transform: translateY(-160%);
+			transition: transform .2s ease;
+		}
+		.skip-link:focus { transform: translateY(0); color: #fff; }
+		#header {
+			padding: .65rem 0;
+			background: rgba(255, 255, 255, .94);
+			backdrop-filter: blur(14px);
+			-webkit-backdrop-filter: blur(14px);
+		}
+		#header .navbar { min-height: 3.5rem; }
+		#hero {
+			position: relative;
+			overflow: hidden;
+			padding-top: 9.5rem;
+			padding-bottom: 5.5rem;
+			background:
+				radial-gradient(circle at 85% 25%, rgba(13, 110, 253, .12), transparent 28rem),
+				linear-gradient(180deg, #fff 0%, #f7faff 100%);
+		}
+		#hero::before {
+			content: "";
+			position: absolute;
+			width: 24rem;
+			height: 24rem;
+			left: -15rem;
+			bottom: -12rem;
+			border-radius: 50%;
+			background: rgba(13, 110, 253, .06);
+		}
+		#hero h1 { max-width: 10ch; font-size: clamp(3rem, 5.5vw, 5rem); line-height: 1.02; letter-spacing: -.055em; }
+		#hero h1 span { color: var(--leo-primary); }
+		#hero .lead { max-width: 580px; }
+		#hero .hero-img { position: relative; }
+		#hero .hero-img::before {
+			content: "";
+			position: absolute;
+			inset: 12% 5% 5%;
+			z-index: 0;
+			border-radius: 2rem;
+			background: rgba(13, 110, 253, .08);
+			filter: blur(30px);
+		}
+		#hero .hero-img img { position: relative; z-index: 1; border: 1px solid rgba(13, 110, 253, .12); border-radius: 1.25rem; }
+		.hero-proof { display: flex; flex-wrap: wrap; gap: .7rem 1.1rem; margin: 1.5rem 0 0; padding: 0; list-style: none; color: #475467; font-size: .87rem; font-weight: 600; }
+		.hero-proof li { display: flex; align-items: center; gap: .4rem; }
+		.hero-proof i { color: var(--leo-primary); font-size: 1rem; }
+
+		.leo-ecosystem {
 			--leo-border: #e8edf4;
 			color: var(--leo-ink);
 		}
 		.leo-ecosystem .ecosystem-card {
 			height: 100%;
+			display: flex;
+			flex-direction: column;
 			padding: 2rem;
 			background: #fff;
 			border: 1px solid var(--leo-border);
@@ -84,7 +149,8 @@
 			display: flex;
 			flex-wrap: wrap;
 			gap: .75rem 1.2rem;
-			margin-top: 1.5rem;
+			margin-top: auto;
+			padding-top: 1.5rem;
 			font-size: .92rem;
 			font-weight: 600;
 		}
@@ -106,20 +172,129 @@
 		.module-tag { display: table; margin-bottom: .5rem; padding: .15rem .65rem; border-radius: 2rem; background: #eef4ff; color: #0d6efd; font-size: .78rem; font-weight: 600; }
 		a:focus-visible, .btn:focus-visible, button:focus-visible { outline: 3px solid #0d6efd; outline-offset: 2px; }
 		#hero .hero-actions { flex-wrap: wrap; }
-		#hero .hero-products { margin: 0 0 1.75rem; padding: 0; list-style: none; }
-		#hero .hero-products li { margin-bottom: .5rem; color: #475467; font-size: 1rem; }
-		#hero .hero-products strong { color: #172033; }
+		#hero .hero-products {
+			display: grid;
+			gap: .65rem;
+			margin: 0 0 1.75rem;
+			padding: 0;
+			list-style: none;
+		}
+		#hero .hero-products li { display: flex; gap: .6rem; align-items: baseline; color: #475467; font-size: .98rem; line-height: 1.55; }
+		#hero .hero-products i { flex: 0 0 auto; color: var(--leo-primary); }
+		#hero .hero-products strong { color: var(--leo-ink); }
+		.feature-step { border-radius: 1rem; box-shadow: 0 .25rem 1rem rgba(23, 32, 51, .04); }
+		.persona-connector { border-radius: 1rem; }
+		#get-started {
+			background:
+				radial-gradient(circle at 85% 20%, rgba(13, 110, 253, .3), transparent 25rem),
+				linear-gradient(135deg, #111827 0%, #172033 60%, #0b2e5f 100%) !important;
+		}
+		#get-started .btn { min-height: 3.6rem; }
+		#get-started .text-light { color: #e4eaf3 !important; opacity: 1 !important; }
 		@media (max-width: 991px) {
-			#hero .hero-products { display: inline-block; text-align: left; }
+			#hero { padding-top: 7.75rem; padding-bottom: 4rem; }
+			#hero h1 { max-width: none; font-size: clamp(2.6rem, 10vw, 4rem); }
+			#hero .lead { margin-right: auto; margin-left: auto; }
+			#hero .hero-products { max-width: 520px; margin-right: auto; margin-left: auto; text-align: left; }
+			.hero-proof { justify-content: center; }
+			.navbar-collapse {
+				margin-top: .75rem;
+				padding: .75rem 1rem 1rem;
+				border: 1px solid #e8edf4;
+				border-radius: 1rem;
+				box-shadow: 0 1rem 2rem rgba(23, 32, 51, .1);
+			}
+			.navbar-nav { align-items: stretch !important; }
+			.nav-link { margin: 0; }
+			.navbar-nav .btn { width: 100%; margin-top: .5rem; }
+			.hero-img { margin-top: 2.5rem; }
+		}
+		@media (max-width: 575px) {
+			#hero .hero-actions,
+			#hero .hero-actions .btn { width: 100%; }
+			#hero h1 { font-size: 2.75rem; }
+			.hero-proof { justify-content: flex-start; text-align: left; }
+			.leo-ecosystem .ecosystem-card { padding: 1.5rem; }
+			.feature-step, .persona-connector { padding: 1.25rem; }
+			.feature-step pre, .persona-connector pre { font-size: .72rem; }
 		}
 		@media (prefers-reduced-motion: reduce) {
 			.leo-ecosystem .ecosystem-card { transition: none; }
 			.leo-ecosystem .ecosystem-card:hover { transform: none; }
 		}
+		.legal-section { scroll-margin-top: 6rem; }
+		.legal-section .legal-content {
+			max-width: 860px;
+			margin: 0 auto;
+			padding: clamp(1.5rem, 4vw, 3rem);
+			background: #fff;
+			border: 1px solid #e8edf4;
+			border-radius: 1.25rem;
+			box-shadow: 0 .75rem 2rem rgba(23, 32, 51, .05);
+		}
+		.legal-section .legal-content h2 {
+			margin-top: 2rem;
+			font-size: 1.25rem;
+		}
+		.legal-section .legal-content h2:first-child {
+			margin-top: 0;
+		}
+		.legal-section .legal-content p,
+		.legal-section .legal-content li {
+			color: #475467;
+			line-height: 1.75;
+		}
+		.legal-section .legal-content ul {
+			padding-left: 1.25rem;
+		}
+		.legal-overview {
+			max-width: 960px;
+			margin: 0 auto 2rem;
+			padding: 1.5rem;
+			border: 1px solid #cfe0ff;
+			border-radius: 1rem;
+			background: #eef4ff;
+		}
+		.legal-overview p { margin: .5rem 0 0; color: #344054; line-height: 1.65; }
+		.legal-grid {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: .85rem;
+			max-width: 960px;
+			margin: 0 auto 2rem;
+		}
+		.legal-grid a {
+			display: block;
+			padding: 1.1rem;
+			border: 1px solid #e8edf4;
+			border-radius: .9rem;
+			background: #fff;
+			color: #172033;
+			box-shadow: 0 .25rem 1rem rgba(23, 32, 51, .035);
+		}
+		.legal-grid a:hover { transform: translateY(-2px); border-color: #9ec5fe; box-shadow: 0 .75rem 1.5rem rgba(23, 32, 51, .08); }
+		.legal-grid strong { display: block; margin-bottom: .25rem; }
+		.legal-grid span { color: #667085; font-size: .88rem; line-height: 1.45; }
+		.legal-toc { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 2rem; padding: 0; list-style: none; }
+		.legal-toc a { display: block; padding: .45rem .75rem; border-radius: 2rem; background: #f2f4f7; color: #344054; font-size: .85rem; font-weight: 600; }
+		.legal-toc a:hover { background: #e7f1ff; color: #0d6efd; }
+		.legal-section .legal-content h3 { margin: 1.5rem 0 .5rem; font-size: 1.05rem; }
+		.legal-notice {
+			margin: 1.5rem 0;
+			padding: 1rem 1.1rem;
+			border-left: 4px solid #0d6efd;
+			border-radius: 0 .65rem .65rem 0;
+			background: #f7faff;
+			color: #344054;
+		}
+		@media (max-width: 767px) {
+			.legal-grid { grid-template-columns: 1fr; }
+		}
 	</style>
 
 </head>
 <body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="100">
+	<a class="skip-link" href="#main">Skip to main content</a>
 	<header id="header" class="fixed-top">
 		<div class="container">
 			<nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-white" aria-label="Primary">
@@ -136,7 +311,7 @@
 						<li class="nav-item"><a class="nav-link" href="#how-it-works">How it works</a></li>
 						<li class="nav-item"><a class="nav-link" href="#recognition">Recognition</a></li>
 						<li class="nav-item"><a class="nav-link" href="#get-started">Get started</a></li>
-						<li class="nav-item"><a class="nav-link" href="#contact" data-leo-newsletter="top_nav">Subscribe</a></li>
+						<li class="nav-item"><button type="button" class="nav-link border-0 bg-transparent" data-leo-newsletter="top_nav">Subscribe</button></li>
 						<li class="nav-item ms-lg-3">
 							<a class="btn btn-primary px-4 rounded-pill" href="https://github.com/LEO-CDP" target="_blank" rel="noopener noreferrer">
 								<i class="ri-github-line me-1" aria-hidden="true"></i> Open source
@@ -152,34 +327,39 @@
 	<section id="hero">
 		<div class="container">
 			<div class="row align-items-center">
-				<div class="col-lg-6 order-2 order-lg-1" data-aos="fade-up">
-					<span class="hero-badge">LEO</span>
-					<h1>Understand. Engage. Create.</h1>
-					<p class="lead text-muted mb-3">An Open-Source AI &amp; Data Platform for Businesses.</p>
+				<div class="col-lg-6 order-1" data-aos="fade-up">
+					<span class="hero-badge">Open-source AI &amp; data platform</span>
+					<h1>Understand. Engage. <span>Create.</span></h1>
+					<p class="lead text-muted mb-4">Build a complete customer journey with unified data, contextual conversations, and AI-powered video.</p>
 					<ul class="hero-products" aria-label="LEO products">
-						<li><strong>LEO Customer 360</strong> &mdash; Understand your customers.</li>
-						<li><strong>LEO Chatbot</strong> &mdash; Talk with your customers.</li>
-						<li><strong>LEO Video Creator</strong> &mdash; Tell your stories.</li>
+						<li><i class="ri-database-2-line" aria-hidden="true"></i><span><strong>Customer 360</strong> turns scattered signals into customer understanding.</span></li>
+						<li><i class="ri-chat-ai-line" aria-hidden="true"></i><span><strong>LEO Chatbot</strong> makes every conversation more relevant.</span></li>
+						<li><i class="ri-film-line" aria-hidden="true"></i><span><strong>Video Creator</strong> turns ideas into narrated, captioned content.</span></li>
 					</ul>
 					<div class="d-flex gap-3 justify-content-lg-start justify-content-center hero-actions">
 						<a href="#modules" class="btn btn-primary btn-lg rounded-pill">
 							<i class="ri-apps-2-line me-2" aria-hidden="true"></i>Explore the platform
 						</a>
-						<a href="https://github.com/LEO-CDP" target="_blank" rel="noopener noreferrer"
+						<a href="https://leobot.leocdp.com/" target="_blank" rel="noopener noreferrer"
 							class="btn btn-outline-secondary btn-lg rounded-pill">
-							<i class="ri-github-line me-2" aria-hidden="true"></i>Open source
+							<i class="ri-play-circle-line me-2" aria-hidden="true"></i>Try the chatbot
 						</a>
 					</div>
+					<ul class="hero-proof" aria-label="Platform highlights">
+						<li><i class="ri-github-line" aria-hidden="true"></i>Open source</li>
+						<li><i class="ri-apps-2-line" aria-hidden="true"></i>Use one module or all three</li>
+						<li><i class="ri-shield-check-line" aria-hidden="true"></i>Deploy with control</li>
+					</ul>
 				</div>
-				<div class="col-lg-6 order-1 order-lg-2 text-center hero-img" data-aos="fade-left">
-					<img src="https://leocdp.com/resources/images/leo-cdp-v3.png" class="img-fluid"
-						alt="LEO platform architecture: customer data, intelligence, and activation">
+				<div class="col-lg-6 order-2 text-center hero-img" data-aos="fade-left">
+					<img src="https://leocdp.com/resources/images/leo-cdp-v3.png" class="img-fluid" width="1536" height="1024"
+						alt="LEO platform architecture showing customer data, intelligence, activation, and video">
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<main id="main">
+	<main id="main" tabindex="-1">
 		<!-- Platform: three modules -->
 		<section id="modules" class="leo-ecosystem py-5">
 			<div class="container">
@@ -330,7 +510,7 @@
 				<div class="row justify-content-center">
 					<div class="col-lg-10 col-xl-8" data-aos="fade-up">
 						<div class="shadow rounded-4 overflow-hidden bg-white p-2">
-							<img src="https://leocdp.com/resources/images/sao-khue-2023.jpg" class="img-fluid d-block mx-auto" loading="lazy"
+							<img src="https://leocdp.com/resources/images/sao-khue-2023.jpg" class="img-fluid d-block mx-auto" width="1397" height="1048" loading="lazy"
 								alt="Sao Khue Award 2023 - Innovative Software Products & Solutions">
 						</div>
 					</div>
@@ -361,6 +541,217 @@
 							</a>
 						</div>
 					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="privacy-policy" class="legal-section py-5 bg-light">
+			<div class="container">
+				<div class="text-center mb-5">
+					<span class="section-subtitle">Legal</span>
+					<h2 class="display-5 fw-bold mb-3">Privacy Policy</h2>
+					<p class="text-muted mb-0">Last updated: December 28, 2026</p>
+				</div>
+				<div class="legal-overview">
+					<strong>Privacy in one sentence</strong>
+					<p>For this website and our hosted demonstrations, we collect only information needed to operate the experience, respond to you, measure usage, and improve the platform. A self-hosted LEO deployment is controlled by the organization that operates it.</p>
+				</div>
+				<nav aria-label="LEO ecosystem covered by this policy">
+					<div class="legal-grid">
+						<a href="https://github.com/trieu/leo-cdp-framework" target="_blank" rel="noopener noreferrer">
+							<strong>LEO CDP</strong>
+							<span>Self-hosted customer profiles, events, analytics, segmentation, and activation.</span>
+						</a>
+						<a href="https://github.com/trieu/leo-bot" target="_blank" rel="noopener noreferrer">
+							<strong>LEO Bot</strong>
+							<span>Visitor, location-aware, and organization knowledge conversations.</span>
+						</a>
+						<a href="https://github.com/trieu/leo-video-creator" target="_blank" rel="noopener noreferrer">
+							<strong>LEO Video Creator</strong>
+							<span>Source notes and images transformed into scripts, narration, and video.</span>
+						</a>
+					</div>
+				</nav>
+				<ul class="legal-toc" aria-label="Privacy policy contents">
+					<li><a href="#privacy-scope">Scope</a></li>
+					<li><a href="#privacy-data">Data collected</a></li>
+					<li><a href="#privacy-connected-media">Connected media</a></li>
+					<li><a href="#privacy-use">How data is used</a></li>
+					<li><a href="#privacy-sharing">Sharing</a></li>
+					<li><a href="#privacy-rights">Your rights</a></li>
+				</ul>
+				<div class="legal-content">
+					<h2 id="privacy-scope">1. Scope and roles</h2>
+					<p>This Privacy Policy applies to <a href="https://leocdp.com/">leocdp.com</a>, communications we receive directly, our public demonstrations, and any hosted LEO service operated by or for the LEO team. It covers the LEO ecosystem: LEO CDP, LEO Bot, and LEO Video Creator.</p>
+					<p>Self-hosted software is different. If an organization installs LEO on its own infrastructure, configures its own databases, providers, and retention rules, that organization is responsible for the personal information processed in that deployment and should provide its own privacy notice. The LEO project maintainers do not automatically receive or control data merely because the operator uses the open-source code.</p>
+					<div class="legal-notice">
+						<strong>Operator responsibility:</strong> The organization controlling a self-hosted instance must identify itself, publish an appropriate notice, establish a lawful basis, obtain required consent, define retention, and handle privacy requests for that instance.
+					</div>
+
+					<h2 id="privacy-data">2. Information that may be processed</h2>
+					<h3>Website and communications</h3>
+					<ul>
+						<li>Contact details you choose to provide, such as name, work email, optional telephone number, and the content of your inquiry.</li>
+						<li>Device, browser, approximate location, page, referral, campaign, and interaction information used for security, analytics, and service measurement.</li>
+						<li>Cookie, visitor, subscription, and preference identifiers when you use the website, newsletter, observer, or analytics features.</li>
+					</ul>
+
+					<h3>LEO CDP</h3>
+					<p>Depending on the operator's configuration, a deployment may process customer identifiers, profile attributes, events, transactions, consent records, segments, scores, predictions, campaign interactions, connected-account information, video publishing records, and audit logs. The operator decides which sources are connected and what data is ingested.</p>
+
+					<h3>LEO Bot</h3>
+					<p>A hosted or self-hosted chatbot may process messages, conversation and session identifiers, selected places, profile or sign-in information, permitted browser location, uploaded or linked knowledge sources, tenant identity, role permissions, and response logs. Public visitor and enterprise knowledge workflows can be configured with separate data scopes.</p>
+
+					<h3>LEO Video Creator</h3>
+					<p>A video project may process topics, instructions, URLs, source notes, images, audio, generated scripts, subtitles, voice files, job metadata, and final video output. A configured AI or text-to-speech provider may receive the parts of a project necessary for the selected generation task.</p>
+
+					<h2 id="privacy-connected-media">3. Google, YouTube, TikTok, and video publishing</h2>
+					<p>An internal LEO CDP instance may let an authorized operator sign in with Google and connect authorized media accounts to view video lists or publish videos created by the LEO ecosystem. The publishing workflow may originate from <a href="https://leobot.leocdp.com/" target="_blank" rel="noopener noreferrer">leobot.leocdp.com</a> and deliver approved media to the selected connected YouTube or TikTok account.</p>
+					<ul>
+						<li><strong>Google authentication:</strong> we may receive basic profile information needed to identify and authenticate the user, such as Google account identifier, name, email address, and profile image, together with the OAuth authorization and scope information.</li>
+						<li><strong>YouTube information:</strong> with the user's explicit Google authorization, LEO CDP may access the YouTube channel or content information required for the selected feature, such as channel identifiers, video identifiers, titles, descriptions, thumbnails, visibility, upload or publication status, and analytics fields when a corresponding permission is requested.</li>
+						<li><strong>TikTok information:</strong> with the applicable TikTok account authorization, the system may receive account identifiers and video-list fields needed to display or select content, such as video identifiers, captions, cover images, visibility, creation time, and publishing status.</li>
+						<li><strong>Video uploads:</strong> LEO may temporarily process the video file, title, description, captions, thumbnails, cover image, privacy setting, audience or disclosure options, destination account, scheduling information, and upload result to perform the requested publication.</li>
+						<li><strong>OAuth tokens and operation records:</strong> access and refresh tokens may be stored securely while a connection is active so LEO can perform authorized operations without repeatedly requesting permission. Audit records may include who initiated an operation, the target platform and account, time, status, and errors.</li>
+					</ul>
+					<p>LEO requests only access reasonably needed for the feature shown to the authorized user. It uses Google user data and YouTube API data only to provide or improve that connected functionality, user authentication, security, and support; it does not sell that data or use it for advertising. Its use and transfer of information received from Google APIs is intended to adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements. A specific deployment may request fewer capabilities or more limited scopes than those described here.</p>
+					<div class="legal-notice">
+						<strong>Authorization is user-controlled:</strong> Connecting an account does not give LEO permission to read unrelated private content or publish content to every account. An upload happens only for the destination and authorization selected by an authorized operator, subject to platform limits and review requirements.
+					</div>
+
+					<h2 id="privacy-use">4. How information is used</h2>
+					<p>Information is used to provide requested functions; maintain and secure websites and services; answer questions; deliver requested updates; generate analytics, chatbot responses, or media; diagnose faults; prevent abuse; enforce access controls; improve reliability; and comply with applicable obligations.</p>
+					<p>Connected-platform information is used to authenticate the operator; show the authorized channel or video list; select and upload or schedule the approved video; display upload status; retry authorized failures; maintain security and audit records; respond to support requests; and provide the connected-media feature. Published videos remain governed by the destination platform.</p>
+					<p>Where required, AI-based processing is subject to the purposes, permissions, and safeguards established by the service or deployment operator. AI output can be incomplete or inaccurate and should not be treated as a verified record without review.</p>
+
+					<h2>5. Cookies, analytics, and location</h2>
+					<p>The LEO website and hosted demonstrations may use essential cookies, analytics, visitor identifiers, and similar technologies to keep sessions working, understand performance, and measure engagement. Browser controls may let you block or delete cookies. Some features may stop working when they are disabled.</p>
+					<p>Location is used only when a feature requests it and your browser or device permission allows it. Certain demo features, such as nearby-place discovery, depend on location context. You can deny or revoke browser location permission and still use features that do not require it.</p>
+
+					<h2 id="privacy-sharing">6. Service providers and disclosure</h2>
+					<p>We may disclose information to infrastructure, analytics, communications, cloud, database, security, social-media, and AI providers when needed to operate a service. Depending on configuration, this can include Google, YouTube, TikTok, Google Gemini or Vertex AI, OpenAI, Anthropic, OpenRouter, Google Cloud text-to-speech, GitHub, Google Analytics, email, messaging, or other integrated services. These providers process data under their own terms and policies. To upload or retrieve a video list, the relevant data and authorization are necessarily transmitted to YouTube or TikTok.</p>
+					<p>We do not sell personal information. We may disclose information when required by law, necessary to protect the rights or safety of people or systems, or in connection with a documented business transfer. Public GitHub profiles, issues, discussions, and contributions are public and are governed by GitHub's policies.</p>
+
+					<h2>7. Retention, security, and international processing</h2>
+					<p>We retain website and hosted-service information only for as long as reasonably needed for the stated purpose, security, dispute handling, or legal obligations. Self-hosted operators define their own retention and deletion settings. OAuth access and refresh tokens are retained while reasonably needed for the connected feature and should be deleted or invalidated when a user disconnects the account, the operator revokes authorization, or the connection is no longer required. AI, social-media, and infrastructure providers may apply their own documented retention periods.</p>
+					<p>We use reasonable technical and organizational safeguards, but no online, AI, storage, or self-hosted system is completely secure. Operators are responsible for secrets, encryption, network access, role permissions, backups, patches, logging, and provider configuration. Information may be processed in countries other than the country where you live.</p>
+
+					<h2 id="privacy-rights">8. Your choices and rights</h2>
+					<p>Depending on applicable law, you may have rights to access, correct, delete, export, or restrict personal information; object to certain processing; withdraw consent; or opt out of communications. Contact the organization named in the applicable service or deployment notice. For LEO-hosted website data and public demonstrations, email <a href="mailto:privacy@leocdp.com">privacy@leocdp.com</a>. We may need to verify your identity and authority before acting.</p>
+					<p>For a self-hosted LEO CDP, LeoBot, or Video Creator deployment, contact that deployment's operator. The project maintainers may not have access to the operator's database, uploaded content, prompts, logs, or provider accounts and may be unable to fulfill a request on the operator's behalf.</p>
+					<p>You can disconnect connected accounts in the relevant LEO interface when available. Google authorization can also be reviewed or revoked in your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account permissions</a>, and TikTok authorization can be reviewed or revoked through the applicable TikTok account settings. Revocation prevents future authorized access after the connected token expires or is invalidated, but it does not reverse a video already published or delete records needed for legal, security, or audit purposes. Deleting media from YouTube or TikTok must be done on that platform.</p>
+
+					<h2>9. Children, sensitive data, and AI-assisted outputs</h2>
+					<p>Do not submit sensitive personal information unless the applicable service explicitly supports it and the operator has appropriate safeguards and legal authority. LEO website and public demonstrations are not directed to children, and operators must configure age restrictions and parental-consent controls where required.</p>
+					<p>Users should review AI-generated answers, customer segments, predictions, narration, images, and videos before relying on them. Automated outputs must not be the sole basis for a decision with significant legal, health, financial, employment, or similarly consequential effects unless specifically designed, tested, governed, and authorized for that use.</p>
+
+					<h2>10. Changes and contact</h2>
+					<p>We may update this Policy when services, providers, or legal requirements change. The date at the top identifies the latest revision. Questions, privacy requests, or deletion requests concerning this website and LEO-hosted services may be sent to <a href="mailto:privacy@leocdp.com">privacy@leocdp.com</a> or <a href="mailto:trieu@leocdp.com">trieu@leocdp.com</a>.</p>
+				</div>
+			</div>
+		</section>
+
+		<section id="terms-of-service" class="legal-section py-5">
+			<div class="container">
+				<div class="text-center mb-5">
+					<span class="section-subtitle">Legal</span>
+					<h2 class="display-5 fw-bold mb-3">Terms of Service</h2>
+					<p class="text-muted mb-0">Last updated: December 28, 2026</p>
+				</div>
+				<div class="legal-overview">
+					<strong>Using the LEO ecosystem</strong>
+					<p>You control the infrastructure and content you place in a self-hosted deployment. These Terms govern this website and any LEO-hosted service, while each repository's published software license controls the open-source code itself.</p>
+				</div>
+				<nav aria-label="LEO source repositories">
+					<div class="legal-grid">
+						<a href="https://github.com/trieu/leo-cdp-framework" target="_blank" rel="noopener noreferrer">
+							<strong>LEO CDP</strong>
+							<span>Customer data, analytics, segmentation, activation, and platform integrations.</span>
+						</a>
+						<a href="https://github.com/trieu/leo-bot" target="_blank" rel="noopener noreferrer">
+							<strong>LEO Bot</strong>
+							<span>Chat, retrieval-augmented answers, location features, and enterprise knowledge.</span>
+						</a>
+						<a href="https://github.com/trieu/leo-video-creator" target="_blank" rel="noopener noreferrer">
+							<strong>LEO Video Creator</strong>
+							<span>AI-assisted scripts, speech, visual scenes, subtitles, and rendered media.</span>
+						</a>
+					</div>
+				</nav>
+				<ul class="legal-toc" aria-label="Terms of service contents">
+					<li><a href="#terms-scope">Scope</a></li>
+					<li><a href="#terms-content">Content and AI</a></li>
+					<li><a href="#terms-connected-media">Connected media</a></li>
+					<li><a href="#terms-operator">Operator duties</a></li>
+					<li><a href="#terms-prohibited">Acceptable use</a></li>
+					<li><a href="#terms-liability">Liability</a></li>
+				</ul>
+				<div class="legal-content">
+					<h2 id="terms-scope">1. Agreement and service scope</h2>
+					<p>By using <a href="https://leocdp.com/">leocdp.com</a>, a public LEO demonstration, a hosted LEO service, or related support channels (the "Services"), you agree to these Terms. If you do not agree, do not use the Services.</p>
+					<p>These Terms cover the LEO ecosystem, including LEO CDP, LEO Bot, and LEO Video Creator. A separate written order, agreement, or deployment contract may add to or replace these Terms for a specific hosted or commercial engagement.</p>
+
+					<h2>2. Open-source code and license priority</h2>
+					<p>The source code in a linked repository or published package is governed by the license notice and permissions included with that specific version. These Terms do not replace an applicable open-source license. If a license grants you a software right, you should rely on that license for the code; if a project has no license for a particular component, do not assume permission beyond what law provides.</p>
+					<p>Names, logos, websites, documentation, demos, illustrations, and other non-code materials may be protected separately. Publishing or using the open-source code does not grant rights to use LEO marks in a misleading endorsement or to misrepresent a modified deployment as an official service.</p>
+
+					<h2 id="terms-content">3. Your content and LEO-generated output</h2>
+					<p>You keep your rights in prompts, customer data, documents, notes, images, audio, scripts, and other material you submit ("Your Content"), subject to the rights required to operate a requested feature. You represent that you have the authority to submit Your Content and to use it for your intended purpose.</p>
+					<p>You may use generated text, speech, subtitles, images, and video only to the extent permitted by applicable law, underlying source rights, provider terms, and any licenses attached to those materials. AI-assisted output may not be protectable as intellectual property, may resemble third-party material, and may contain errors or unsupported claims.</p>
+					<p>You are responsible for checking facts, rights, attribution, captions, synthetic-media disclosures, model restrictions, and whether generated output is suitable for publication. Do not remove notices or provenance required by a source, creator, model provider, or law.</p>
+
+					<h2 id="terms-connected-media">4. Google, YouTube, TikTok, and media publishing</h2>
+					<p>When using an internal or hosted LEO CDP integration, you may connect an account and authorize Google, YouTube, or TikTok operations. Access is limited to the permissions shown during authorization and may include authentication, reading an authorized video list or channel metadata, and uploading, updating, or scheduling a video. Connecting an account and selecting a destination must be performed by a person authorized to control that channel or account.</p>
+					<p>A video-upload workflow may be initiated from the LEO ecosystem, including <a href="https://leobot.leocdp.com/" target="_blank" rel="noopener noreferrer">leobot.leocdp.com</a>. Before submission, the authorized operator is responsible for selecting the correct account, checking the destination, reviewing the final media, setting the intended visibility and audience, providing accurate title, description, captions, thumbnail or cover, attribution, disclosure, and scheduling details, and complying with the destination platform's policies.</p>
+					<p>You must not use LEO to access a channel, account, video, token, or audience you are not authorized to manage; upload content you do not have rights to publish; circumvent copyright, review, age, advertising, music, platform, or community restrictions; or expose OAuth tokens or platform credentials. You remain responsible for the uploaded video and any claims, notices, comments, monetization, or removal action associated with it.</p>
+					<p>LEO does not guarantee a successful upload, platform approval, correct interpretation of platform status, continued API access, preservation of an uploaded video, or the availability of an external video list. You should keep the source file and confirm the final result on YouTube or TikTok. Revoking platform authorization stops future authorized operations but does not cancel, edit, or delete content already published.</p>
+
+					<h2>5. AI providers and third-party services</h2>
+					<p>LEO deployments can be configured to use third-party AI, speech, hosting, analytics, communications, databases, identity, or messaging providers. The operator's configuration determines which providers receive data. Their services are governed by separate contracts, acceptable-use rules, availability commitments, and privacy terms.</p>
+					<p>We are not responsible for a third-party provider's model, availability, pricing, training use, retention, safety controls, accuracy, or decision to suspend an account. You must review those terms before sending confidential, regulated, personal, or licensed material to a provider.</p>
+
+					<h2 id="terms-operator">6. Responsibility for deployments and customer data</h2>
+					<p>If you deploy or administer LEO CDP, LeoBot, or Video Creator, you are responsible for:</p>
+					<ul>
+						<li>choosing infrastructure, provider accounts, access controls, encryption, backups, monitoring, and patching;</li>
+						<li>reviewing and securing source code, dependencies, model settings, APIs, webhooks, and secrets;</li>
+						<li>managing authorized social-media connections, minimum OAuth scopes, token storage, account ownership, upload approval, and revocation;</li>
+						<li>providing legally required notices, consent, access, correction, deletion, and security responses;</li>
+						<li>defining tenant boundaries, role permissions, data retention, model use, content moderation, and audit controls; and</li>
+						<li>ensuring that deployment data and generated outputs are used lawfully and with appropriate human review.</li>
+					</ul>
+					<div class="legal-notice">
+						<strong>No automatic support or hosting:</strong> Downloading or self-hosting the code does not make the LEO maintainers an operator, processor, custodian, or backup service for your data. Support, hosting, maintenance, and security incident response must be arranged separately.
+					</div>
+
+					<h2 id="terms-prohibited">7. Acceptable use</h2>
+					<p>You must not use the Services to break the law; violate privacy, publicity, copyright, trademark, contract, or other rights; send malware or abuse traffic; probe or bypass access controls; disrupt infrastructure; impersonate another person or LEO; or collect information through deception.</p>
+					<p>You must not use AI or media-generation features to create or distribute deceptive impersonations, non-consensual intimate imagery, fraud, harassment, unlawful discrimination, spam, disinformation, or instructions intended to facilitate serious harm. Automated content must carry any disclosure required by law or by the relevant provider and platform.</p>
+
+					<h2>8. Accuracy, decisions, and regulated use</h2>
+					<p>LEO tools can support data analysis, conversation, content creation, personalization, and workflow automation. They are not a substitute for professional judgment. Customer scores, chatbot answers, recommendations, summaries, and generated media can be incomplete, biased, stale, or incorrect.</p>
+					<p>Do not rely solely on the Services for medical, legal, financial, employment, housing, education, credit, insurance, public-safety, or similarly consequential decisions. A deployment for regulated or high-impact use needs additional review, monitoring, explainability, security, access, testing, and human-oversight controls.</p>
+
+					<h2>9. Availability, changes, and suspension</h2>
+					<p>We may update, limit, suspend, or discontinue a website, demo, hosted service, or feature. Public demonstrations and beta features are offered without guaranteed uptime, capacity, compatibility, support, or continued data availability.</p>
+					<p>We may restrict access when reasonably necessary for security, abuse prevention, legal compliance, or protection of the Services. You should keep independent copies of important data and maintain an exit plan for any hosted or third-party dependency.</p>
+
+					<h2>10. Feedback, support, and security reports</h2>
+					<p>If you send feedback or ideas, you grant the relevant LEO project permission to use them to improve the ecosystem without an obligation to pay or implement them. A support or security report should not include secrets, live credentials, personal data, or customer records unless a secure channel is agreed in advance.</p>
+					<p>Report suspected security problems privately to <a href="mailto:security@leocdp.com">security@leocdp.com</a> or <a href="mailto:trieu@leocdp.com">trieu@leocdp.com</a>. Do not deliberately compromise data or interrupt a service while testing a suspected issue.</p>
+
+					<h2 id="terms-liability">11. Disclaimer and limitation of liability</h2>
+					<p>To the maximum extent permitted by applicable law, the Services are provided "as is" and "as available," without warranties of merchantability, fitness for a particular purpose, non-infringement, accuracy, security, or uninterrupted availability. Open-source software is additionally subject to the warranty and liability language in its applicable license.</p>
+					<p>To the maximum extent permitted by law, LEO and its contributors will not be liable for indirect, incidental, special, consequential, exemplary, or punitive damages, or for lost data, profits, revenue, goodwill, or business opportunity arising from use of or inability to use the Services. Nothing in these Terms excludes liability or rights that applicable law does not allow to be excluded.</p>
+
+					<h2>12. Indemnity and termination</h2>
+					<p>To the extent permitted by law, if your breach, unlawful use, or Your Content causes a claim, you are responsible for losses and reasonable costs resulting from that claim, subject to prompt notice and a fair opportunity to participate in the defense. These Terms stop applying when you stop using the Services; provisions that by their nature should continue, including rights, disclaimers, and liability limits, will continue.</p>
+
+					<h2>13. Applicable agreement and disputes</h2>
+					<p>A repository license governs code rights, a provider's contract governs that provider, and a separate written LEO order or support agreement governs that engagement. For this website and public Services, contact us before initiating a formal dispute. Mandatory consumer protections and governing-law requirements continue to apply where you live.</p>
+
+					<h2>14. Changes and contact</h2>
+					<p>We may revise these Terms when the website, ecosystem, providers, or requirements change. Continued use after an update constitutes acceptance to the extent permitted by law. Questions about these Terms may be sent to <a href="mailto:trieu@leocdp.com">trieu@leocdp.com</a>.</p>
 				</div>
 			</div>
 		</section>
@@ -409,20 +800,53 @@
 			<div class="text-center text-muted small">
 				© Copyright <strong>LEO</strong>. All rights reserved.<br>
 				Developed by <strong>Triều and the LEO Engineering Team</strong>.
+				<span class="d-block d-sm-inline mt-2 mt-sm-0 ms-sm-2">
+					<a class="text-muted text-decoration-none" href="#privacy-policy">Privacy Policy</a>
+					<span class="mx-1" aria-hidden="true">|</span>
+					<a class="text-muted text-decoration-none" href="#terms-of-service">Terms of Service</a>
+				</span>
 			</div>
 		</div>
 	</footer>
 	<a href="#header" class="back-to-top d-flex align-items-center justify-content-center" aria-label="Back to top">
-		<i class="ri-arrow-up-line"></i>
+		<i class="ri-arrow-up-line" aria-hidden="true"></i>
 	</a>
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 	<!-- Core JS -->
 	<script>
+		const scrollToHashTarget = () => {
+			const target = document.getElementById(window.location.hash.slice(1));
+			if (target) {
+				const root = document.documentElement;
+				const previousBehavior = root.style.scrollBehavior;
+				root.style.scrollBehavior = 'auto';
+				target.scrollIntoView({ behavior: 'auto', block: 'start' });
+				window.requestAnimationFrame(() => {
+					root.style.scrollBehavior = previousBehavior;
+				});
+			}
+		};
+
+		window.addEventListener('hashchange', scrollToHashTarget);
+
 		// Init Animation
 		window.addEventListener('load', () => {
 			AOS.init({ duration: 800, easing: 'ease-in-out', once: true,
 				disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches });
+
+			if (window.location.hash) {
+				window.setTimeout(scrollToHashTarget, 50);
+			}
+		});
+
+		const mobileNavigation = document.getElementById('navbarNav');
+		mobileNavigation.querySelectorAll('a, button[data-leo-newsletter]').forEach((control) => {
+			control.addEventListener('click', () => {
+				if (window.innerWidth < 992 && mobileNavigation.classList.contains('show')) {
+					bootstrap.Collapse.getOrCreateInstance(mobileNavigation).hide();
+				}
+			});
 		});
 	</script>
 	<!-- Google Tags -->
